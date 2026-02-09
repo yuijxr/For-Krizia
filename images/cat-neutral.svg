@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220">
+  <defs>
+    <linearGradient id="g" x1="0" x2="1">
+      <stop offset="0" stop-color="#FFDCE6"/>
+      <stop offset="1" stop-color="#FFC7D9"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(110,110)">
+    <g id="body" transform="translate(0,0)">
+      <ellipse rx="68" ry="56" fill="url(#g)" stroke="#E58AA8" stroke-width="3"/>
+      <polygon points="-60,-40 -92,-85 -42,-62" fill="#FFDCE6" stroke="#E58AA8" stroke-width="3"/>
+      <polygon points="60,-40 92,-85 42,-62" fill="#FFDCE6" stroke="#E58AA8" stroke-width="3"/>
+      <!-- gentle bobbing inside the body group to avoid xlink issues -->
+      <animateTransform attributeName="transform" type="translate" values="0 0;0 4;0 0" dur="3s" repeatCount="indefinite"/>
+    </g>
+
+    <!-- eyes -->
+    <g id="eyes">
+      <circle id="leye" cx="-22" cy="-6" r="10" fill="#2b2b2b">
+        <animate attributeName="r" values="10;3;10" dur="3s" repeatCount="indefinite" keyTimes="0;0.12;1"/>
+      </circle>
+      <circle id="reye" cx="22" cy="-6" r="10" fill="#2b2b2b">
+        <animate attributeName="r" values="10;3;10" dur="3s" repeatCount="indefinite" keyTimes="0;0.12;1"/>
+      </circle>
+    </g>
+
+    <!-- mouth -->
+    <path d="M -14 18 Q 0 34 14 18" fill="none" stroke="#2b2b2b" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- small flower (animates) -->
+    <g transform="translate(62,-8)">
+      <circle cx="0" cy="0" r="4" fill="#FF6B9A">
+        <animateTransform attributeName="transform" type="scale" values="1;1.18;1" dur="2s" repeatCount="indefinite"/>
+      </circle>
+      <rect x="-1" y="4" width="2" height="12" fill="#6BCB77" rx="1">
+        <animate attributeName="y" values="4;2;4" dur="2s" repeatCount="indefinite"/>
+      </rect>
+    </g>
+
+  </g>
+</svg>

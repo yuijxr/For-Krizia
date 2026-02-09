@@ -1,0 +1,138 @@
+* {
+  font-family: "Outfit", system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+}
+
+:root{
+  --bg:#ffffff;
+  --card:#ffdfee; /* soft pink card */
+  --accent:#FF6B9A;
+  --muted:#85606a;
+  --soft:#FFDDE5;
+  --card-edge: #ffdeeb;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  background:linear-gradient(180deg,var(--bg),#fffdfd);
+  color:#3b2b33;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+.page{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+}
+.card{
+  width:100%;
+  max-width:560px;
+  background:linear-gradient(180deg,var(--card-edge),var(--card));
+  padding:34px;
+  border-radius:22px;
+  box-shadow:0 20px 50px rgba(210,120,150,0.08), inset 0 1px 0 rgba(255,255,255,0.6);
+  border:1px solid rgba(255,255,255,0.6);
+  text-align:center;
+  position:relative;
+  overflow:visible;
+  min-height:520px; /* keep container size stable when images swap */
+}
+.cat{
+  width:220px;
+  height:220px;
+  display:block;
+  margin:0 auto 8px auto;
+  filter:drop-shadow(0 14px 22px rgba(229,122,153,0.10));
+  object-fit:contain;
+  background:linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,245,247,0.6));
+  border-radius:12px;
+}
+.question{
+  font-size:1.6rem;
+  margin:0 0 14px 0;
+  font-weight:700;
+  color:#5a3944;
+  letter-spacing:0.2px;
+}
+.buttons{display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;position:relative;height:120px}
+.btn{
+  -webkit-tap-highlight-color:transparent;
+  border:0;
+  cursor:pointer;
+  background:var(--soft);
+  color:#502834;
+  border-radius:12px;
+  box-shadow:0 6px 14px rgba(245,182,199,0.25);
+  transition:background 220ms ease, transform 160ms ease, box-shadow 220ms ease, opacity 300ms ease;
+  width:140px;
+  height:48px;
+  font-size:18px;
+  font-weight:600;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  user-select:none;
+  /* keep original casing provided by JS */
+}
+.btn:active{transform:translateY(1px)}
+.btn.no{background:#fff0f5;color:#8a3b4f}
+/* no button will be positioned fixed and move smoothly (slower) */
+.btn.no{position:fixed;z-index:6;transition:left 900ms cubic-bezier(.2,.9,.2,1), top 900ms cubic-bezier(.2,.9,.2,1), opacity 2400ms ease}
+.btn.yes{background:linear-gradient(90deg,#ffd1dc,#ffb3c6);color:#5a2b36}
+
+/* Ensure buttons never scale */
+.btn{transform:none !important}
+
+.progress-wrap{margin-top:12px;max-width:420px;margin-left:auto;margin-right:auto}
+.progress-bar{height:10px;background:linear-gradient(90deg,var(--accent),#ffb3c6);border-radius:999px;width:0%;transition:width 80ms linear}
+.status{margin-top:8px;color:var(--muted);font-size:14px}
+.result{margin-top:12px;color:#6b3b46;font-weight:600}
+
+/* Fade out rule for No button */
+.fade-out{opacity:0;pointer-events:none}
+
+/* Hearts improved animation */
+.heart{animation:floatUp var(--dur,3600ms) linear forwards, beat var(--beat,900ms) ease-in-out infinite}
+@keyframes beat{
+  0%{transform:scale(1) rotate(45deg)}
+  50%{transform:scale(1.12) rotate(45deg)}
+  100%{transform:scale(1) rotate(45deg)}
+}
+
+@keyframes floatUp{
+  0%{transform:translateY(0) translateX(0) scale(1);opacity:1}
+  30%{opacity:1}
+  100%{transform:translateY(-420px) translateX(var(--drift, 20px)) scale(1.05);opacity:0}
+}
+
+/* Hearts background (hidden until yes) */
+#hearts-bg{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.heart{position:absolute;width:18px;height:18px;background:linear-gradient(180deg,#ff6b9a,#ffb3c6);transform:rotate(45deg);border-radius:4px;opacity:0.95}
+.heart:before,.heart:after{content:"";position:absolute;background:inherit;border-radius:50%;width:18px;height:18px}
+.heart:before{top:-9px;left:0}
+.heart:after{left:9px;top:0}
+
+@keyframes floatUp{
+  0%{transform:translateY(0) scale(1)}
+  100%{transform:translateY(-320px) scale(1.15);opacity:0}
+}
+
+/* Confetti canvas */
+#confetti-canvas{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:4}
+
+/* Responsive tweaks */
+@media (max-width:420px){
+  .card{min-height:480px;padding:20px}
+  .cat{width:140px;height:140px}
+  .question{font-size:1.1rem;margin-bottom:12px}
+  .btn{width:220px;height:48px;font-size:16px}
+  .buttons{height:160px}
+}
+
+@media (min-width:421px) and (max-width:980px){
+  .card{min-height:520px;padding:28px}
+  .cat{width:180px;height:180px}
+  .btn{width:160px}
+}

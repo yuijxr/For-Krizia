@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Will you be my Valentine?</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css" />
+    <!-- preload key GIFs to warm cache for faster display -->
+    <link rel="preload" as="image" href="https://media.tenor.com/d1HGFEfB7F4AAAAM/cat-thinking.gif">
+    <link rel="preload" as="image" href="https://media.tenor.com/_WZy7E7hoTcAAAAM/cat-smile.gif">
+    <link rel="preload" as="image" href="https://media.tenor.com/8jO_fGUBC_EAAAAM/come-on-ethereum.gif">
+    <link rel="preload" as="image" href="https://media1.giphy.com/media/v1.Y2lkPTZjMDliOTUyN2JnYjVnNmFvdTk4d3B5aGIzZXBnM2NyYzFtOXNqbmFtM3U4bjdkdiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/YZOsKxJfmvzG0/200.gif">
+  </head>
+  <body>
+    <div id="hearts-bg" aria-hidden="true"></div>
+    <canvas id="confetti-canvas"></canvas>
+
+    <main class="page">
+      <div class="card" id="card">
+        <img id="catImg" src="images/cat-neutral.svg" alt="cat" class="cat" loading="eager" fetchpriority="high" width="180" height="180" />
+        <h1 class="question">Will you be my Valentine?</h1>
+
+        <div id="buttons" class="buttons">
+          <button id="yesBtn" class="btn yes" aria-pressed="false">Yes</button>
+          <button id="noBtn" class="btn no">no</button>
+        </div>
+
+        <div id="progressWrap" class="progress-wrap" aria-hidden="true">
+          <div id="progressBar" class="progress-bar"></div>
+          <div id="statusText" class="status">Press and hold to confirm</div>
+        </div>
+
+        <div id="resultMsg" class="result" aria-live="polite"></div>
+      </div>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

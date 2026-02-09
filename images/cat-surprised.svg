@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220">
+  <defs>
+    <linearGradient id="g2" x1="0" x2="1">
+      <stop offset="0" stop-color="#FFF3F1"/>
+      <stop offset="1" stop-color="#FFE1E9"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(110,110)">
+    <ellipse rx="68" ry="56" fill="url(#g2)" stroke="#E58AA8" stroke-width="3"/>
+    <polygon points="-60,-40 -92,-85 -42,-62" fill="#FFF3F1" stroke="#E58AA8" stroke-width="3"/>
+    <polygon points="60,-40 92,-85 42,-62" fill="#FFF3F1" stroke="#E58AA8" stroke-width="3"/>
+
+    <g id="surp-eyes">
+      <circle cx="-22" cy="-6" r="12" fill="#2b2b2b">
+        <animate attributeName="r" values="12;16;12" dur="0.9s" repeatCount="1" begin="0s"/>
+      </circle>
+      <circle cx="22" cy="-6" r="12" fill="#2b2b2b">
+        <animate attributeName="r" values="12;16;12" dur="0.9s" repeatCount="1" begin="0s"/>
+      </circle>
+    </g>
+
+    <circle cx="0" cy="18" r="9" fill="#2b2b2b"/>
+
+    <!-- quick pop animation -->
+    <animateTransform attributeName="transform" type="scale" values="1;1.04;1" dur="0.7s" repeatCount="1" begin="0s"/>
+  </g>
+</svg>

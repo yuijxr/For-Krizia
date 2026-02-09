@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220">
+  <defs>
+    <linearGradient id="g4" x1="0" x2="1">
+      <stop offset="0" stop-color="#FFF6F4"/>
+      <stop offset="1" stop-color="#FFECE9"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(110,110)">
+    <ellipse rx="68" ry="56" fill="url(#g4)" stroke="#E39DA7" stroke-width="3"/>
+    <polygon points="-60,-40 -92,-85 -42,-62" fill="#FFF6F4" stroke="#E39DA7" stroke-width="3"/>
+    <polygon points="60,-40 92,-85 42,-62" fill="#FFF6F4" stroke="#E39DA7" stroke-width="3"/>
+
+    <path d="M -30 -5 Q -18 14 -6 -3" stroke="#2b2b2b" stroke-width="3" fill="none"/>
+    <path d="M 30 -5 Q 18 14 6 -3" stroke="#2b2b2b" stroke-width="3" fill="none"/>
+    <path d="M -20 10 Q 0 36 20 10" stroke="#2b2b2b" stroke-width="3" fill="none" stroke-linecap="round"/>
+
+    <!-- happy little bounce -->
+    <animateTransform attributeName="transform" type="translate" values="0 0;0 -6;0 0" dur="1.8s" repeatCount="indefinite"/>
+  </g>
+</svg>
